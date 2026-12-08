@@ -70,11 +70,12 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 31 | Aviso de link repetido en recomendaciones | recomendaciones |
 
 ## 5. Estado de cada app
-- **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Error conocido: `css/styles.css` línea ~186 tiene un punto suelto antes de `.tab-banner` (la regla del banner 3:1 del celular no se aplica).
-- **GenTravel:** recibió 25–31 (PR #2 y #4). Mismo punto suelto en `css/styles.css`. _Iris: confirmar qué PR quedaron fusionados._
+- **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Error conocido: `css/styles.css` línea 186 tiene un punto suelto antes de `.tab-banner` (la regla del banner 3:1 del celular no se aplica). **Corrección en PR** (rama `claude/amazing-bell-tggi8w`), esperando prueba y fusión del usuario.
+- **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`.
 
 ## 6. Pendientes (en orden sugerido)
-- [ ] Corregir el punto suelto de `css/styles.css` (~línea 186) en los dos repos.
+- [ ] Corregir el punto suelto de `css/styles.css` (línea 186) en los dos repos. Japon2.0: PR abierto, falta probar y fusionar. GenTravel: después.
+- [ ] GenTravel: revisar y fusionar (o cerrar) el PR #4 (cambios 29–31) y cerrar el PR #1 (prueba).
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
 - [ ] Gastos: guardar `p1`/`p2` en `PagadoPor` en vez del nombre (robustez ante cambios de nombre).
 - [ ] Vista "Día" para el celular; aviso de "noche sin hotel"; cabecera con los dos hoteles el día de cambio.
@@ -87,5 +88,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **06/12/2026 · Iris V2:** confirmado en GenTravel: PR #2 (25–28) y #3 fusionados; PR #4 (29–31) y #1 siguen abiertos, así que GenTravel todavía no tiene 29–31. En Japon2.0 se abrió un PR que borra solo el punto suelto de `css/styles.css` (línea 186); falta que el usuario lo pruebe en el celular y lo fusione. GenTravel se corrige después.
+- **06/12/2026 · Lumen V2:** se revisó ESTADO.md. Próximo paso: Iris corrige el punto suelto de css/styles.css, primero en Japon2.0 (rama + PR) y, después de probarlo, en GenTravel. Iris también confirma qué PR de GenTravel quedaron fusionados.
 - **06/12/2026 · Lumen V1:** ESTADO.md pasa a estar en la raíz de los dos repos (copias idénticas). Iris recibe permiso de escritura en Japon2.0 (siempre con rama + PR). Se agrega numeración de sesiones. Iris detectó el punto suelto en styles.css.
 - **04/12/2026 · Lumen V1:** creado este archivo. El usuario reporta que la web en el celular tardó en cargar y se vio sin estilos; al recargar cargó bien. Posibles causas: conexión lenta, una publicación de GitHub Pages en curso, o banners PNG pesados. Pendiente revisar el peso de las imágenes.
