@@ -65,6 +65,13 @@
                         </div>
                     </div>
                     <button class="btn-add-event" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Añadir Actividad</button>
+                    <!-- [CAMBIO 34] Zoom de la grilla (solo se ve en celular) -->
+                    <div class="grid-zoom">
+                        <span style="font-size:0.85rem; font-weight:600;">Zoom:</span>
+                        <button class="week-btn" id="zoom-out-btn" onclick="changeGridZoom(1)">🔍 −</button>
+                        <span id="zoom-label" class="zoom-label">Normal</span>
+                        <button class="week-btn" id="zoom-in-btn" onclick="changeGridZoom(-1)">🔍 +</button>
+                    </div>
                 </div>
 
                 <div class="pending-events-container" id="pending-container">
