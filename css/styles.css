@@ -229,6 +229,36 @@ summary.compact-summary::-webkit-details-marker { display: none; }
     .event-subtitle-line { font-size: 0.65rem; }
 }
 
+/* ===== [CAMBIO 34] ZOOM DE LA GRILLA (los botones solo aparecen en celular) ===== */
+.grid-zoom { display: none; }
+.grid-zoom .week-btn:disabled { opacity: 0.4; cursor: default; }
+.zoom-label { font-size: 0.8rem; font-weight: 600; min-width: 4.2rem; text-align: center; }
+
+@media (max-width: 768px) {
+    .grid-zoom { display: flex; align-items: center; gap: 0.4rem; }
+
+    /* Medio: 60px por día (se ven unos 4 días) */
+    .schedule-grid-container.zoom-medio .schedule-table { width: 476px; min-width: 476px; }
+    .schedule-grid-container.zoom-medio .schedule-table th:not(.time-col) { width: 60px; padding: 0.25rem; }
+    .zoom-medio .dd-year { display: none; }
+    .zoom-medio .day-date { font-size: 0.68rem; }
+    .zoom-medio .day-stay { font-size: 0.58rem; }
+    .zoom-medio .event-block { font-size: 0.62rem; padding: 0.15rem 0.2rem; }
+    .zoom-medio .event-subtitle-line { display: none; }
+
+    /* Semana: los 7 días entran en el ancho de la pantalla */
+    .schedule-grid-container.zoom-semana .schedule-table { width: 100%; min-width: 0; }
+    .schedule-grid-container.zoom-semana .schedule-table th:not(.time-col) { width: auto; padding: 0.15rem; }
+    .zoom-semana .time-col { width: 34px; font-size: 0.6rem; }
+    .zoom-semana .dd-year { display: none; }
+    .zoom-semana .dd-name, .zoom-semana .dd-num { display: block; }
+    .zoom-semana .day-date { font-size: 0.6rem; line-height: 1.2; }
+    .zoom-semana .day-stay { font-size: 0.5rem; padding: 0.1rem; }
+    .zoom-semana .event-block { font-size: 0.52rem; padding: 1px 2px; gap: 0; }
+    .zoom-semana .event-title-line { -webkit-line-clamp: 3; word-break: break-word; line-height: 1.15; }
+    .zoom-semana .event-subtitle-line { display: none; }
+}
+
 /* ===== [CAMBIO 21] TEMAS DE COLOR (se eligen con el 🎨 del encabezado) ===== */
 /* Clásico = los colores de :root (no necesita reglas). */
 html[data-theme="torii"]  { --bg-color: #f7f3ee; --primary: #b93a32; --primary-hover: #962e28; }

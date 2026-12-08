@@ -80,6 +80,34 @@ function setWeek(weekNum) {
     scrollGridToFirstEvent(); // [CAMBIO 6]
 }
 
+// ===== [CAMBIO 34] ZOOM DE LA GRILLA (celular) =====
+// 0 = Normal (100px por día) · 1 = Medio (~4 días a la vista) · 2 = Semana (los 7 días entran en la pantalla)
+// Se recuerda en este navegador. En PC no cambia nada (ahí ya se ven los 7 días).
+const GRID_ZOOM_CLASSES = ['', 'zoom-medio', 'zoom-semana'];
+const GRID_ZOOM_LABELS = ['Normal', 'Medio', 'Semana'];
+let gridZoom = 0;
+try { gridZoom = Math.min(2, Math.max(0, parseInt(localStorage.getItem('japon2_grid_zoom')) || 0)); } catch (e) {}
+
+function applyGridZoom() {
+    const container = document.querySelector('.schedule-grid-container');
+    if (!container) return;
+    container.classList.remove('zoom-medio', 'zoom-semana');
+    if (GRID_ZOOM_CLASSES[gridZoom]) container.classList.add(GRID_ZOOM_CLASSES[gridZoom]);
+    const label = document.getElementById('zoom-label');
+    if (label) label.innerText = GRID_ZOOM_LABELS[gridZoom];
+    const outBtn = document.getElementById('zoom-out-btn');
+    const inBtn = document.getElementById('zoom-in-btn');
+    if (outBtn) outBtn.disabled = gridZoom >= 2;
+    if (inBtn) inBtn.disabled = gridZoom <= 0;
+}
+
+// delta = +1 aleja (más días a la vista), -1 acerca
+function changeGridZoom(delta) {
+    gridZoom = Math.min(2, Math.max(0, gridZoom + delta));
+    try { localStorage.setItem('japon2_grid_zoom', String(gridZoom)); } catch (e) {}
+    applyGridZoom();
+}
+
 // [CAMBIO 6] En celular, ubica la grilla en la hora del primer evento de la semana (o a las 8:00)
 function scrollGridToFirstEvent() {
     if (!window.matchMedia('(max-width: 768px)').matches) return;
@@ -231,7 +259,8 @@ function renderHeaderDays() {
     let html = `<th class="time-col">Hora</th>`;
     dates.forEach(d => {
         let dayIdx = (d.getDay() + 6) % 7;
-        let formattedDate = `${dayNames[dayIdx]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+        // [CAMBIO 34] En partes, para que el zoom pueda achicar la fecha (ocultar el año, etc.)
+        let formattedDate = `<span class="dd-name">${dayNames[dayIdx]}</span> <span class="dd-num">${d.getDate()}/${d.getMonth()+1}</span><span class="dd-year">/${d.getFullYear()}</span>`;
 
         let acc = accommodationsData.find(a => {
             let startObj = parseDateStr(a.start);
@@ -365,6 +394,7 @@ function buildGrid(events = []) {
     const tbody = document.getElementById('grid-body');
     if (!tbody) return;
     tbody.innerHTML = '';
+    applyGridZoom(); // [CAMBIO 34]
 
     const validEvents = events.filter(e => e.startHour !== null && e.startHour >= 0 && e.startHour <= 23);
     const pendingEvents = events.filter(e => e.startHour === null || e.startHour < 0 || e.startHour > 23);

@@ -70,6 +70,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 30 | Nombres por defecto "Usuario 1/2" y consejo al cambiarlos | gastos |
 | 31 | Aviso de link repetido en recomendaciones | recomendaciones |
 | 32 | Links de referencia (hasta 2: reel, video, web) en eventos, alojamiento y recomendaciones; botón 🔗 Ver fuente. Columnas `Referencia1` y `Referencia2` al final de Itinerario, Alojamiento y Recomendaciones (Code.gs no cambia: lee por nombre) | index, styles, utils, sheets, itinerario, recomendaciones |
+| 34 | Zoom de la grilla en celular (🔍 − / +): Normal, Medio (~4 días) y Semana (7 días). Se recuerda en el navegador (`japon2_grid_zoom`; al pasar a GenTravel reemplazar por `gentravel_` en itinerario.js). El número 33 queda reservado para Notas | index, styles, itinerario |
 
 ## 5. Estado de cada app
 - **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Punto suelto de `css/styles.css` (línea 186): corregido en el PR #1, **pendiente de fusionar**. Cambio 32 (links de referencia): en PR (rama `cambio-32-links-referencia`), pendiente de probar y fusionar.
@@ -92,6 +93,8 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
+
+- **08/12/2026 · Iris:** cambio 34 (zoom de la grilla en celular) en la rama `cambio-34-zoom-grilla` con PR, probado en navegador simulando celular. El usuario reporta que un link de Google Maps pegado en un evento ("Arashima Kioto") no dio coordenadas: en revisión (falta ver el link).
 
 - **08/12/2026 · Iris V2:** pausa en GenTravel; ESTADO.md oficial = el de Japon2.0. El PR #1 de Japon2.0 todavía figura abierto (sin fusionar). Cambio 32 (links de referencia) hecho en la rama `cambio-32-links-referencia` con PR, probado en navegador de PC y celular con datos de prueba. Code.gs no se toca (lee columnas por nombre). Anotados en Pendientes: reducir peso de imágenes, cambio 33 (Notas) y poner GenTravel al día.
 - **06/12/2026 · Iris V2:** confirmado en GenTravel: PR #2 (25–28) y #3 fusionados; PR #4 (29–31) y #1 siguen abiertos, así que GenTravel todavía no tiene 29–31. En Japon2.0 se abrió un PR que borra solo el punto suelto de `css/styles.css` (línea 186); falta que el usuario lo pruebe en el celular y lo fusione. GenTravel se corrige después.
