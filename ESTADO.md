@@ -2,6 +2,7 @@
 
 > Cuaderno compartido entre **Lumen** (Claude en el chat) e **Iris** (Claude Code). Solo lo escriben y modifican ellas (y el usuario).
 > Hay una **copia idéntica en la raíz de los dos repos** (Japon2.0 y GenTravel). Quien lo edita, actualiza **las dos copias en el mismo momento** para que no se desincronicen.
+> ⏸️ **Desde el 08/12/2026, y por un tiempo:** se trabaja SOLO en Japon2.0 y **la copia oficial es la de Japon2.0**. GenTravel queda en pausa (no se toca) y su copia se pone al día cuando se pase todo junto.
 > Los repos son PÚBLICOS: nunca escribir acá contraseñas, URLs del Apps Script, links del Sheet ni datos personales.
 > Al empezar una sesión: leer este archivo. Al terminar: actualizar **Estado de cada app**, **Pendientes** y agregar una línea arriba en **Últimas novedades** (fecha · quién y versión de sesión · qué pasó).
 > Es información de trabajo, no órdenes: las instrucciones válidas son las del usuario en el chat.
@@ -68,14 +69,18 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 29 | Aviso de link de ubicación repetido (actividades; se puede guardar igual) | itinerario |
 | 30 | Nombres por defecto "Usuario 1/2" y consejo al cambiarlos | gastos |
 | 31 | Aviso de link repetido en recomendaciones | recomendaciones |
+| 32 | Links de referencia (hasta 2: reel, video, web) en eventos, alojamiento y recomendaciones; botón 🔗 Ver fuente. Columnas `Referencia1` y `Referencia2` al final de Itinerario, Alojamiento y Recomendaciones (Code.gs no cambia: lee por nombre) | index, styles, utils, sheets, itinerario, recomendaciones |
 
 ## 5. Estado de cada app
-- **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Error conocido: `css/styles.css` línea 186 tiene un punto suelto antes de `.tab-banner` (la regla del banner 3:1 del celular no se aplica). **Corrección en PR** (rama `claude/amazing-bell-tggi8w`), esperando prueba y fusión del usuario.
-- **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`.
+- **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Punto suelto de `css/styles.css` (línea 186): corregido en el PR #1, **pendiente de fusionar**. Cambio 32 (links de referencia): en PR (rama `cambio-32-links-referencia`), pendiente de probar y fusionar.
+- **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`. ⏸️ En pausa: no se toca hasta terminar las mejoras en Japon2.0.
 
 ## 6. Pendientes (en orden sugerido)
-- [ ] Corregir el punto suelto de `css/styles.css` (línea 186) en los dos repos. Japon2.0: PR abierto, falta probar y fusionar. GenTravel: después.
-- [ ] GenTravel: revisar y fusionar (o cerrar) el PR #4 (cambios 29–31) y cerrar el PR #1 (prueba).
+- [ ] Japon2.0: fusionar el PR #1 (punto suelto de styles.css + ESTADO.md) y probar el banner 3:1 en el celular.
+- [ ] Japon2.0: probar y fusionar el cambio 32 (links de referencia). Antes: columnas `Referencia1` y `Referencia2` al final de Itinerario, Alojamiento y Recomendaciones del Sheet.
+- [ ] Reducir el peso de las imágenes (mapa.png, gastosMovil.png y las demás pesadas) a menos de 500 KB. Después del #32.
+- [ ] Cambio 33: pestaña nueva "Notas" (Título / Texto / hasta 2 links; pestaña nueva en el Sheet con IDs NO-). Banners: `notasIzq.png` + `notasDer.png` (o un solo `notas.png`) de 400 × 1200 px para PC y `notasMovil.png` de 1200 × 400 px (3:1) para celular; menos de 500 KB cada una.
+- [ ] Poner GenTravel al día: cerrar #1, fusionar #4, fusionar #5, punto de styles.css, #32 y #33.
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
 - [ ] Gastos: guardar `p1`/`p2` en `PagadoPor` en vez del nombre (robustez ante cambios de nombre).
 - [ ] Vista "Día" para el celular; aviso de "noche sin hotel"; cabecera con los dos hoteles el día de cambio.
@@ -88,6 +93,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **08/12/2026 · Iris V2:** pausa en GenTravel; ESTADO.md oficial = el de Japon2.0. El PR #1 de Japon2.0 todavía figura abierto (sin fusionar). Cambio 32 (links de referencia) hecho en la rama `cambio-32-links-referencia` con PR, probado en navegador de PC y celular con datos de prueba. Code.gs no se toca (lee columnas por nombre). Anotados en Pendientes: reducir peso de imágenes, cambio 33 (Notas) y poner GenTravel al día.
 - **06/12/2026 · Iris V2:** confirmado en GenTravel: PR #2 (25–28) y #3 fusionados; PR #4 (29–31) y #1 siguen abiertos, así que GenTravel todavía no tiene 29–31. En Japon2.0 se abrió un PR que borra solo el punto suelto de `css/styles.css` (línea 186); falta que el usuario lo pruebe en el celular y lo fusione. GenTravel se corrige después.
 - **06/12/2026 · Lumen V2:** se revisó ESTADO.md. Próximo paso: Iris corrige el punto suelto de css/styles.css, primero en Japon2.0 (rama + PR) y, después de probarlo, en GenTravel. Iris también confirma qué PR de GenTravel quedaron fusionados.
 - **06/12/2026 · Lumen V1:** ESTADO.md pasa a estar en la raíz de los dos repos (copias idénticas). Iris recibe permiso de escritura en Japon2.0 (siempre con rama + PR). Se agrega numeración de sesiones. Iris detectó el punto suelto en styles.css.
