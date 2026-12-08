@@ -1,6 +1,7 @@
 // ===== recomendaciones.js =====
 // Recomendaciones: lista, agregar, editar, eliminar y pasar al itinerario.
 // [CAMBIO 16] Editar y borrar usan la columna ID (fila exacta, aunque haya títulos repetidos).
+// [CAMBIO 32] Hasta 2 links de referencia (columnas Referencia1 y Referencia2).
 
 let editingRecomID = ''; // [CAMBIO 16] ID de la recomendación que se está editando ('' = nueva)
 
@@ -39,10 +40,11 @@ async function loadRecomendacionesFromSheet() {
                         </summary>
                         <div class="compact-content">
                             ${formattedBody}
+                            ${buildRefButtonsHTML(item.Referencia1, item.Referencia2)} <!-- [CAMBIO 32] -->
                             <div style="margin-top:0.8rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
                                 ${mapsBtn}
                                 ${hotelRouteBtn}
-                                <button onclick="promoteToItinerary('${safeTitle}', '${safeLoc}', '${safeDet}')" style="background:var(--primary); color:white; border:none; padding:4px 8px; border-radius:4px; font-weight:bold; cursor:pointer;">
+                                <button onclick="promoteToItinerary('${safeTitle}', '${safeLoc}', '${safeDet}', ${recIdx})" style="background:var(--primary); color:white; border:none; padding:4px 8px; border-radius:4px; font-weight:bold; cursor:pointer;">
                                     ➕ Pasar al Itinerario
                                 </button>
                                 <!-- [CAMBIO 10] Editar / Eliminar recomendación -->
@@ -100,6 +102,8 @@ function editRecom(idx) {
     // para que al guardar no se pierdan.
     document.getElementById('rec-link').value = rec.LinkGoogleMaps || rec.Coords || '';
     document.getElementById('rec-details').value = rec.Detalles || '';
+    document.getElementById('rec-ref1').value = String(rec.Referencia1 || '').trim(); // [CAMBIO 32]
+    document.getElementById('rec-ref2').value = String(rec.Referencia2 || '').trim();
 
     document.getElementById('recomModal').style.display = 'flex';
 }
@@ -129,6 +133,9 @@ async function deleteRecom(idx) {
 // [CAMBIO 10] Guarda (nueva o editada), espera al Sheet y recarga lista y mapa
 async function saveRecomForm(e) {
     e.preventDefault();
+    // [CAMBIO 32] Links de referencia: si alguno no empieza con http(s)://, avisa y no guarda
+    const refs = readRefInputs('rec-ref1', 'rec-ref2');
+    if (!refs) return;
     const recomData = {
         sheet: 'Recomendaciones',
         ID: editingRecomID, // [CAMBIO 16] '' = nueva; con ID = edita esa fila exacta
@@ -138,6 +145,8 @@ async function saveRecomForm(e) {
         Ubicacion: document.getElementById('rec-location').value,
         LinkGoogleMaps: document.getElementById('rec-link').value,
         Detalles: document.getElementById('rec-details').value,
+        Referencia1: refs.ref1, // [CAMBIO 32] siempre se mandan, así editar no los borra
+        Referencia2: refs.ref2,
         oldTitle: document.getElementById('rec-old-title').value
     };
     // [CAMBIO 31] Aviso si otra recomendación ya usa el mismo link de Google Maps
@@ -174,9 +183,15 @@ async function saveRecomForm(e) {
     }
 }
 
-function promoteToItinerary(title, location, details) {
+function promoteToItinerary(title, location, details, recIdx) {
     openAddModal();
     document.getElementById('ev-title').value = title;
     document.getElementById('ev-location').value = location;
     document.getElementById('ev-details').value = details;
+    // [CAMBIO 32] Los links de referencia pasan también al evento
+    const rec = recomendationsData[recIdx];
+    if (rec) {
+        document.getElementById('ev-ref1').value = String(rec.Referencia1 || '').trim();
+        document.getElementById('ev-ref2').value = String(rec.Referencia2 || '').trim();
+    }
 }
