@@ -4,7 +4,8 @@
 // [CAMBIO 23] Coordenadas: si se conoce el nombre o la dirección del lugar, se geocodifica
 // antes de buscar coordenadas dentro de la página de Maps (evita caer en Buenos Aires).
 
-var ID_PREFIX = { 'Itinerario': 'IT', 'Alojamiento': 'AL', 'Recomendaciones': 'RE', 'Gastos': 'GA' };
+// [CAMBIO 33] Notas: IDs con prefijo NO-
+var ID_PREFIX = { 'Itinerario': 'IT', 'Alojamiento': 'AL', 'Recomendaciones': 'RE', 'Gastos': 'GA', 'Notas': 'NO' };
 
 function doGet(e) {
   var sheetName = e.parameter.sheet || 'Itinerario';

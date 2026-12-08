@@ -36,6 +36,8 @@ body {
     body:has(#calendario.active) { background-image: url('../itinerarioIzq.png'), url('../itinerarioDer.png'); }
     body:has(#transporte.active) { background-image: url('../mapa.png'), url('../mapa.png'); }
     body:has(#gastos.active) { background-image: url('../gastos.png'), url('../gastos.png'); }
+    /* [CAMBIO 33] Notas en dos mitades (N mayúscula: GitHub Pages distingue mayúsculas) */
+    body:has(#notas.active) { background-image: url('../NotaIzq.png'), url('../NotaDer.png'); }
 
     .tab-banner { display: none !important; }
     main { max-width: 1250px !important; padding: 0 1rem !important; }
@@ -74,6 +76,7 @@ main { max-width: 1400px; margin: 1rem auto; padding: 0 1rem; width: 100%; flex:
 .banner-itinerario { background-image: url('../itinerarioMovil.png'); }
 .banner-mapa { background-image: url('../mapaMovil.png'); }
 .banner-gastos { background-image: url('../gastosMovil.png'); }
+.banner-notas { background-image: url('../Nota.png'); } /* [CAMBIO 33] */
 
 /* [CAMBIO 32] Botones "🔗 Ver fuente" (links de referencia). Toman el color del tema elegido. */
 .ref-links { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }

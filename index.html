@@ -49,6 +49,10 @@
             <button class="tab-btn" onclick="switchTab('gastos', event)">
                 <i class="fa-solid fa-money-bill-transfer"></i> Gastos
             </button>
+            <!-- [CAMBIO 33] Notas -->
+            <button class="tab-btn" onclick="openNotasTab(event)">
+                <i class="fa-regular fa-note-sticky"></i> Notas
+            </button>
         </nav>
     </header>
 
@@ -302,6 +306,23 @@
                 </div>
             </div>
         </section>
+
+        <!-- [CAMBIO 33] NOTAS -->
+        <section id="notas" class="tab-content">
+            <div class="tab-banner banner-notas"></div>
+            <div class="tab-inner-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <h3>📝 Notas</h3>
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Ideas, datos útiles y links que no tienen fecha.</p>
+                    </div>
+                    <button onclick="openAddNotaModal()" class="btn-add-event" style="background:#0284c7;">➕ Nueva Nota</button>
+                </div>
+                <div class="compact-accordion-list" id="notas-container">
+                    <p style="color: var(--text-muted);">Cargando notas desde Google Sheets...</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Modal Detalle Evento -->
@@ -501,6 +522,35 @@
         </div>
     </div>
 
+    <!-- [CAMBIO 33] Modal Agregar / Editar Nota -->
+    <div class="modal" id="notaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="notaModalTitle">➕ Nueva Nota</h3>
+                <button class="close-btn" onclick="closeModal('notaModal')">&times;</button>
+            </div>
+            <form id="notaForm" onsubmit="saveNotaForm(event)">
+                <div class="form-group">
+                    <label>Título:</label>
+                    <input type="text" id="nota-title" required placeholder="Ej: Frases útiles en japonés">
+                </div>
+                <div class="form-group">
+                    <label>Texto:</label>
+                    <textarea id="nota-text" rows="6" placeholder="Ej: Arigatou = gracias. Sumimasen = perdón / disculpe."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Link de referencia 1 (opcional)</label>
+                    <input type="text" id="nota-ref1" inputmode="url" autocomplete="off" placeholder="Ej: https://www.instagram.com/reel/...">
+                </div>
+                <div class="form-group">
+                    <label>Link de referencia 2 (opcional)</label>
+                    <input type="text" id="nota-ref2" inputmode="url" autocomplete="off" placeholder="Ej: https://www.youtube.com/watch?v=...">
+                </div>
+                <button type="submit" class="btn-add-event" style="width: 100%; justify-content: center;">Guardar Nota</button>
+            </form>
+        </div>
+    </div>
+
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -511,6 +561,7 @@
     <script src="js/rutas.js"></script>
     <script src="js/itinerario.js"></script>
     <script src="js/recomendaciones.js"></script>
+    <script src="js/notas.js"></script><!-- [CAMBIO 33] -->
     <script src="js/mapa.js"></script>
     <script src="js/gastos.js"></script>
     <script src="js/app.js"></script>
