@@ -428,6 +428,15 @@
                     <label>Detalles / Recomendaciones / Colectivos</label>
                     <textarea id="ev-details" rows="3" placeholder="Ej: Abre 9:00. Tomar JR Yamanote hasta Ueno."></textarea>
                 </div>
+                <!-- [CAMBIO 32] Links de referencia (de dónde sacamos la info). No son el link de ubicación. -->
+                <div class="form-group">
+                    <label>Link de referencia 1 (opcional)</label>
+                    <input type="text" id="ev-ref1" inputmode="url" autocomplete="off" placeholder="Ej: https://www.instagram.com/reel/...">
+                </div>
+                <div class="form-group">
+                    <label>Link de referencia 2 (opcional)</label>
+                    <input type="text" id="ev-ref2" inputmode="url" autocomplete="off" placeholder="Ej: https://www.youtube.com/watch?v=...">
+                </div>
                 <button type="submit" class="btn-add-event" style="width: 100%; justify-content: center;">Guardar Evento</button>
             </form>
         </div>
@@ -470,6 +479,15 @@
                 <div class="form-group">
                     <label>Detalles / Notas:</label>
                     <textarea id="rec-details" rows="3" placeholder="Ej: Probar el ramen tonkotsu. Ir temprano."></textarea>
+                </div>
+                <!-- [CAMBIO 32] Links de referencia (de dónde sacamos la info). No son el link de Google Maps. -->
+                <div class="form-group">
+                    <label>Link de referencia 1 (opcional)</label>
+                    <input type="text" id="rec-ref1" inputmode="url" autocomplete="off" placeholder="Ej: https://www.instagram.com/reel/...">
+                </div>
+                <div class="form-group">
+                    <label>Link de referencia 2 (opcional)</label>
+                    <input type="text" id="rec-ref2" inputmode="url" autocomplete="off" placeholder="Ej: https://www.youtube.com/watch?v=...">
                 </div>
                 <button type="submit" class="btn-add-event" style="width: 100%; justify-content: center;">Guardar Recomendación</button>
             </form>

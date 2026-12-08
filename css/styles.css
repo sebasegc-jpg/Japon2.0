@@ -75,6 +75,17 @@ main { max-width: 1400px; margin: 1rem auto; padding: 0 1rem; width: 100%; flex:
 .banner-mapa { background-image: url('../mapaMovil.png'); }
 .banner-gastos { background-image: url('../gastosMovil.png'); }
 
+/* [CAMBIO 32] Botones "🔗 Ver fuente" (links de referencia). Toman el color del tema elegido. */
+.ref-links { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+.ref-btn {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    background: var(--card-bg); color: var(--primary);
+    border: 1.5px solid var(--primary); border-radius: 4px;
+    padding: 4px 10px; font-size: 0.8rem; font-weight: bold;
+    text-decoration: none; white-space: nowrap;
+}
+.ref-btn:hover { background: var(--primary); color: #ffffff; }
+
 .tab-inner-container {
     background-color: var(--card-bg);
     border-radius: 12px;
@@ -270,6 +281,13 @@ html[data-theme="pixel"] .btn-add-event {
     box-shadow: 2px 2px 0 var(--ink);
 }
 html[data-theme="pixel"] .btn-add-event:hover { background: #d26f2c; }
+
+/* [CAMBIO 32] Botón de fuente en Pixel RPG */
+html[data-theme="pixel"] .ref-btn {
+    font-family: 'Pixelify Sans', 'Inter', sans-serif;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
 
 html[data-theme="pixel"] .event-block {
     border-top: 2px solid var(--ink);

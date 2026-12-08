@@ -449,6 +449,7 @@ function showModalByTitle(key) {
                     🗺️ Abrir ubicación en Google Maps
                 </a>
             </div>
+            ${buildRefButtonsHTML(acc.ref1, acc.ref2)} <!-- [CAMBIO 32] -->
             <div style="margin-top:15px; display:flex; justify-content:space-between; gap:0.5rem;">
                 <button onclick="editAccommodationModal('${safeKey}')" style="background:#0284c7; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">
                     ✏️ Editar Alojamiento
@@ -495,6 +496,8 @@ function editAccommodationModal(key) {
     document.getElementById('ev-location').value = acc.direccion || '';
     document.getElementById('ev-cost').value = '';
     document.getElementById('ev-details').value = acc.detalles || ''; // se conservan los detalles del hotel
+    document.getElementById('ev-ref1').value = acc.ref1 || ''; // [CAMBIO 32]
+    document.getElementById('ev-ref2').value = acc.ref2 || '';
 
     toggleLocationFields();
     document.getElementById('addModal').style.display = 'flex';
@@ -598,6 +601,7 @@ function showModalByObject(key, date, startHour) {
         <hr style="margin: 0.8rem 0; border:0; border-top: 1px solid var(--border);">
         <p><b>Notas & Consejos:</b></p>
         <p>${ev.details || 'Sin detalles adicionales.'}</p>
+        ${buildRefButtonsHTML(ev.ref1, ev.ref2)} <!-- [CAMBIO 32] -->
 
         <div style="margin-top:15px; display:flex; justify-content:space-between; gap:0.5rem;">
             <button onclick="editEventModal()" style="background:#0284c7; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">
@@ -654,6 +658,8 @@ function editEventModal() {
     document.getElementById('ev-cost').value = ev.cost || '';
     document.getElementById('ev-cost-currency').value = CURRENCIES.includes(ev.costCurrency) ? ev.costCurrency : (ev.cost ? 'ARS' : 'JPY'); // [CAMBIO 18]
     document.getElementById('ev-details').value = ev.details || '';
+    document.getElementById('ev-ref1').value = ev.ref1 || ''; // [CAMBIO 32]
+    document.getElementById('ev-ref2').value = ev.ref2 || '';
 
     toggleLocationFields();
     document.getElementById('addModal').style.display = 'flex';
@@ -673,6 +679,10 @@ async function saveEvent(e) {
 
     const oldTitle = document.getElementById('ev-old-title').value;
     const oldDate = document.getElementById('ev-old-date').value;
+
+    // [CAMBIO 32] Links de referencia: si alguno no empieza con http(s)://, avisa y no guarda
+    const refs = readRefInputs('ev-ref1', 'ev-ref2');
+    if (!refs) return;
 
     let targetSheet = "Itinerario";
     if (type === 'sleep') {
@@ -721,6 +731,8 @@ async function saveEvent(e) {
         Costo: document.getElementById('ev-cost').value,
         MonedaCosto: document.getElementById('ev-cost').value ? document.getElementById('ev-cost-currency').value : '', // [CAMBIO 18] solo si hay costo
         Detalles: document.getElementById('ev-details').value,
+        Referencia1: refs.ref1, // [CAMBIO 32] siempre se mandan, así editar no los borra
+        Referencia2: refs.ref2,
         oldTitle: oldTitle,
         oldDate: oldDate
     };

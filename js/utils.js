@@ -68,3 +68,46 @@ function sameDay(a, b) {
 }
 
 function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+
+// ===== [CAMBIO 32] LINKS DE REFERENCIA (de dónde sacamos la info) =====
+
+// true si el texto es un link que empieza con http:// o https:// (sin espacios)
+function isRefLink(v) {
+    return /^https?:\/\/[^\s]+$/i.test(String(v || '').trim());
+}
+
+// Evita que un link con comillas o símbolos raros rompa el botón
+function escapeAttr(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Botones "🔗 Ver fuente" (uno) o "🔗 Fuente 1" y "🔗 Fuente 2" (dos). Abren en otra pestaña.
+// Los links que no empiezan con http:// o https:// no se muestran.
+function buildRefButtonsHTML(ref1, ref2) {
+    const links = [ref1, ref2].map(v => String(v || '').trim()).filter(isRefLink);
+    if (links.length === 0) return '';
+    const btns = links.map((url, i) => {
+        const label = links.length === 1 ? '🔗 Ver fuente' : `🔗 Fuente ${i + 1}`;
+        return `<a class="ref-btn" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+    return `<div class="ref-links">${btns.join('')}</div>`;
+}
+
+// Lee los dos campos de un formulario y los valida.
+// Devuelve { ref1, ref2 } o null si alguno está mal (ya avisó y dejó el cursor en ese campo).
+function readRefInputs(id1, id2) {
+    const out = {};
+    const pairs = [[id1, 'ref1', 1], [id2, 'ref2', 2]];
+    for (const [id, key, n] of pairs) {
+        const el = document.getElementById(id);
+        const v = String(el.value || '').trim();
+        if (v !== '' && !isRefLink(v)) {
+            alert(`⚠️ El "Link de referencia ${n}" tiene que empezar con http:// o https:// (y sin espacios).\n\nCopiá solo el link, o dejá el campo vacío.`);
+            el.focus();
+            return null;
+        }
+        el.value = v;
+        out[key] = v;
+    }
+    return out;
+}

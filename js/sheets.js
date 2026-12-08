@@ -3,6 +3,7 @@
 // [CAMBIO 16] Cada alojamiento y evento guarda su ID (columna ID del Sheet).
 // [CAMBIO 18] Cada evento guarda la moneda de su costo (columna MonedaCosto).
 // [CAMBIO 19] Nombre del viaje y viajeros desde la pestaña Config.
+// [CAMBIO 32] Links de referencia: columnas Referencia1 y Referencia2.
 
 async function loadAccommodationsFromSheet() {
     try {
@@ -23,7 +24,9 @@ async function loadAccommodationsFromSheet() {
                 const checkInHour = parseHourCell(r.CheckIn);
                 const checkOutHour = parseHourCell(r.CheckOut);
                 const detalles = r.Detalles || '';
-                return { id, name, start, end, mapUrl, coords, direccion, city, bookingLink, checkInHour, checkOutHour, detalles };
+                const ref1 = String(r.Referencia1 || '').trim(); // [CAMBIO 32]
+                const ref2 = String(r.Referencia2 || '').trim(); // [CAMBIO 32]
+                return { id, name, start, end, mapUrl, coords, direccion, city, bookingLink, checkInHour, checkOutHour, detalles, ref1, ref2 };
             }).filter(a => a.name !== '');
         }
     } catch (e) {
@@ -58,8 +61,10 @@ async function loadEventsFromSheet() {
 
                 const medio = String(row.Medio || '').trim(); // [CAMBIO 7]
                 const costCurrency = String(row.MonedaCosto || '').trim(); // [CAMBIO 18]
+                const ref1 = String(row.Referencia1 || '').trim(); // [CAMBIO 32]
+                const ref2 = String(row.Referencia2 || '').trim(); // [CAMBIO 32]
 
-                return { id, title, date, startHour, durationHours, type, location, coordsInicio, coordsFin, cost, details, bookingCode, originLink, destLink, endDate, endHour, medio, costCurrency };
+                return { id, title, date, startHour, durationHours, type, location, coordsInicio, coordsFin, cost, details, bookingCode, originLink, destLink, endDate, endHour, medio, costCurrency, ref1, ref2 };
             }).filter(e => e.title !== '');
         }
     } catch (error) {
