@@ -42,9 +42,9 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 - Después de cada fusión: esperar el ✅ en Actions y recargar con Ctrl+F5.
 
 ## 3. Estructura
-- `index.html` · `css/styles.css` · `js/config.js` (SCRIPT_URL, globales) · `utils.js` · `sheets.js` (lectura, Config) · `rutas.js` (medios, hoteles por noche, escalas, "Cómo llegar") · `itinerario.js` (grilla, detalle, formulario) · `recomendaciones.js` · `mapa.js` (Leaflet, Shinkansen) · `gastos.js` (monedas, balance) · `app.js` (arranque, temas; se carga último) · `apps-script/Code.gs` (copia de respaldo; el Apps Script real se edita en Google).
-- Orden de carga: config → utils → sheets → rutas → itinerario → recomendaciones → mapa → gastos → app.
-- Sheet: pestañas **Itinerario, Alojamiento, Recomendaciones, Gastos** (todas con columna `ID`, prefijos IT-/AL-/RE-/GA-) y **Config** (`Clave | Valor`: NombreViaje, Viajero1, Viajero2, Tema). Itinerario tiene `MonedaCosto`; Gastos tiene `Monto_JPY` y `Moneda`.
+- `index.html` · `css/styles.css` · `js/config.js` (SCRIPT_URL, globales) · `utils.js` · `sheets.js` (lectura, Config) · `rutas.js` (medios, hoteles por noche, escalas, "Cómo llegar") · `itinerario.js` (grilla, detalle, formulario) · `recomendaciones.js` · `notas.js` (pestaña Notas) · `mapa.js` (Leaflet, Shinkansen) · `gastos.js` (monedas, balance) · `app.js` (arranque, temas; se carga último) · `apps-script/Code.gs` (copia de respaldo; el Apps Script real se edita en Google).
+- Orden de carga: config → utils → sheets → rutas → itinerario → recomendaciones → notas → mapa → gastos → app.
+- Sheet: pestañas **Itinerario, Alojamiento, Recomendaciones, Gastos, Notas** (todas con columna `ID`, prefijos IT-/AL-/RE-/GA-/NO-) y **Config** (`Clave | Valor`: NombreViaje, Viajero1, Viajero2, Tema). Itinerario tiene `MonedaCosto`; Gastos tiene `Monto_JPY` y `Moneda`. Itinerario, Alojamiento y Recomendaciones tienen `Referencia1` y `Referencia2` al final. Notas: `Titulo | Texto | Referencia1 | Referencia2 | ID` (sin fecha).
 
 ## 4. Historial de cambios
 | # | Qué | Dónde |
@@ -70,18 +70,18 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 30 | Nombres por defecto "Usuario 1/2" y consejo al cambiarlos | gastos |
 | 31 | Aviso de link repetido en recomendaciones | recomendaciones |
 | 32 | Links de referencia (hasta 2: reel, video, web) en eventos, alojamiento y recomendaciones; botón 🔗 Ver fuente. Columnas `Referencia1` y `Referencia2` al final de Itinerario, Alojamiento y Recomendaciones (Code.gs no cambia: lee por nombre) | index, styles, utils, sheets, itinerario, recomendaciones |
+| 33 | Pestaña Notas: título, texto y hasta 2 links (🔗 Ver fuente); agregar, editar y borrar por ID (NO-). Banners `Nota.png` (celular), `NotaIzq.png` y `NotaDer.png` (PC), achicados a ~300 KB. Code.gs: prefijo `'Notas': 'NO'` en `ID_PREFIX` | notas (nuevo), index, styles, Code.gs |
 | 34 | Zoom de la grilla en celular (🔍 − / +): Normal, Medio (~4 días) y Semana (7 días). Se recuerda en el navegador (`japon2_grid_zoom`; al pasar a GenTravel reemplazar por `gentravel_` en itinerario.js). El número 33 queda reservado para Notas | index, styles, itinerario |
 
 ## 5. Estado de cada app
-- **Japon2.0:** al día hasta el cambio 31. Último release: `v2.3`. Punto suelto de `css/styles.css` (línea 186): corregido en el PR #1, **pendiente de fusionar**. Cambio 32 (links de referencia): en PR (rama `cambio-32-links-referencia`), pendiente de probar y fusionar.
+- **Japon2.0:** al día hasta el cambio 34 (PR #1, #2 y #3 fusionados el 08/12/2026). Último release: `v2.3`. Cambio 33 (Notas): en PR (rama `cambio-33-notas`), pendiente de probar y fusionar. Para que los IDs salgan `NO-`, el Apps Script real tiene que tener el `ID_PREFIX` nuevo (implementado como **nueva versión**, no nueva implementación).
 - **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`. ⏸️ En pausa: no se toca hasta terminar las mejoras en Japon2.0.
 
 ## 6. Pendientes (en orden sugerido)
-- [ ] Japon2.0: fusionar el PR #1 (punto suelto de styles.css + ESTADO.md) y probar el banner 3:1 en el celular.
-- [ ] Japon2.0: probar y fusionar el cambio 32 (links de referencia). Antes: columnas `Referencia1` y `Referencia2` al final de Itinerario, Alojamiento y Recomendaciones del Sheet.
-- [ ] Reducir el peso de las imágenes (mapa.png, gastosMovil.png y las demás pesadas) a menos de 500 KB. Después del #32.
-- [ ] Cambio 33: pestaña nueva "Notas" (Título / Texto / hasta 2 links; pestaña nueva en el Sheet con IDs NO-). Banners: `notasIzq.png` + `notasDer.png` (o un solo `notas.png`) de 400 × 1200 px para PC y `notasMovil.png` de 1200 × 400 px (3:1) para celular; menos de 500 KB cada una.
-- [ ] Poner GenTravel al día: cerrar #1, fusionar #4, fusionar #5, punto de styles.css, #32 y #33.
+- [ ] Japon2.0: probar y fusionar el cambio 33 (Notas). Confirmar que el Apps Script real tiene `'Notas': 'NO'`.
+- [ ] Cambio aparte (Code.gs): aceptar links `share.google` (ej.: evento "Arashima Kioto" sin coordenadas). Falta el registro de `diagnosticarLink` con ese link para ver a dónde redirige. Mientras: usar el link `maps.app.goo.gl` de "Compartir" en la app de Maps.
+- [ ] Reducir el peso de las imágenes (mapa.png, gastosMovil.png y las demás pesadas) a menos de 500 KB. Los de Notas ya están.
+- [ ] Poner GenTravel al día: cerrar #1, fusionar #4, fusionar #5, punto de styles.css, #32, #33 (incluye `ID_PREFIX` en su Apps Script y pestaña Notas en su Sheet) y #34 (`japon2_grid_zoom` → `gentravel_grid_zoom`).
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
 - [ ] Gastos: guardar `p1`/`p2` en `PagadoPor` en vez del nombre (robustez ante cambios de nombre).
 - [ ] Vista "Día" para el celular; aviso de "noche sin hotel"; cabecera con los dos hoteles el día de cambio.
@@ -94,6 +94,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **08/12/2026 · Iris V2:** confirmado que los PR #1, #2 y #3 de Japon2.0 están fusionados. Cambio 33 (Notas) en la rama `cambio-33-notas` con PR: pestaña, formulario, editar/borrar por ID, banners achicados de ~6 MB a ~300 KB (1200×400 y 400×1200, 256 colores). Code.gs: solo `'Notas': 'NO'` en `ID_PREFIX` (confirmado por el usuario). Probado en navegador de PC y celular con datos de prueba. Revisado "Arashima Kioto": el link es `share.google`, formato que Code.gs no reconoce (no es el error de tipeo); arreglo propuesto como cambio aparte.
 - **08/12/2026 · Iris:** cambio 34 (zoom de la grilla en celular) en la rama `cambio-34-zoom-grilla` con PR, probado en navegador simulando celular. El usuario reporta que un link de Google Maps pegado en un evento ("Arashima Kioto") no dio coordenadas: en revisión (falta ver el link).
 
 - **08/12/2026 · Iris V2:** pausa en GenTravel; ESTADO.md oficial = el de Japon2.0. El PR #1 de Japon2.0 todavía figura abierto (sin fusionar). Cambio 32 (links de referencia) hecho en la rama `cambio-32-links-referencia` con PR, probado en navegador de PC y celular con datos de prueba. Code.gs no se toca (lee columnas por nombre). Anotados en Pendientes: reducir peso de imágenes, cambio 33 (Notas) y poner GenTravel al día.
