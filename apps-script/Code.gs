@@ -3,11 +3,21 @@
 // [CAMBIO 15] Columna ID: cada fila tiene un identificador único (IT-, AL-, RE-, GA-).
 // [CAMBIO 23] Coordenadas: si se conoce el nombre o la dirección del lugar, se geocodifica
 // antes de buscar coordenadas dentro de la página de Maps (evita caer en Buenos Aires).
+// [CAMBIO 35] Links share.google: no se usa el código del "q=" ni la página donde Google frena
+// ("no soy un robot" / cookies) como nombre del lugar. Prefijo de ID sin "XX". ?version=1.
 
 // [CAMBIO 33] Notas: IDs con prefijo NO-
 var ID_PREFIX = { 'Itinerario': 'IT', 'Alojamiento': 'AL', 'Recomendaciones': 'RE', 'Gastos': 'GA', 'Notas': 'NO' };
 
+// [CAMBIO 35] Versión de este código. Para ver cuál está usando la web, abrí la URL
+// del Apps Script (la de config.js) agregando al final ?version=1
+var VERSION_CODIGO = 'cambio 35';
+
 function doGet(e) {
+  // [CAMBIO 35] ?version=1 responde qué versión del código está corriendo (no muestra datos)
+  if (e.parameter.version) {
+    return replyJSON({ version: VERSION_CODIGO, prefijos: ID_PREFIX });
+  }
   var sheetName = e.parameter.sheet || 'Itinerario';
   var doc = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = doc.getSheetByName(sheetName);
@@ -171,8 +181,33 @@ function columnaID(headers) {
 }
 
 // ID nuevo con el prefijo de la pestaña. Ej: IT-a3f9c21b
+// [CAMBIO 35] Si la pestaña no está en ID_PREFIX, usa sus 2 primeras letras (Notas -> NO) en vez de XX
 function nuevoID(sheetName) {
-  return (ID_PREFIX[sheetName] || 'XX') + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+  var nombre = String(sheetName || '').trim();
+  var prefijo = ID_PREFIX[nombre] || nombre.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'XX';
+  return prefijo + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+}
+
+// [CAMBIO 35] Arreglo de una sola vez: cambia los IDs "XX-..." de la pestaña Notas por "NO-..."
+// (mismo código, solo cambia el prefijo). No toca ninguna otra columna ni pestaña.
+// Se ejecuta a mano desde el editor: elegir corregirIDsNotas y tocar ▶ Ejecutar.
+function corregirIDsNotas() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Notas');
+  if (!sheet) { Logger.log('No existe la pestaña Notas'); return; }
+  var values = sheet.getDataRange().getValues();
+  var idCol = columnaID(values[0]);
+  if (idCol < 0) { Logger.log('La pestaña Notas no tiene columna ID'); return; }
+  var cambiados = 0;
+  for (var r = 1; r < values.length; r++) {
+    var id = String(values[r][idCol]).trim();
+    if (id.indexOf('XX-') === 0) {
+      var nuevo = 'NO-' + id.slice(3);
+      sheet.getRange(r + 1, idCol + 1).setValue(nuevo);
+      Logger.log('Fila ' + (r + 1) + ': ' + id + ' -> ' + nuevo);
+      cambiados++;
+    }
+  }
+  Logger.log('Listo: ' + cambiados + ' ID(s) corregidos.');
 }
 
 // Fila del Sheet (base 1) que tiene ese ID, o -1
@@ -283,12 +318,15 @@ function resolveGoogleMapsCoords(urlOrText) {
       var resp = UrlFetchApp.fetch(currentUrl, options);
       var headers = resp.getHeaders();
       var location = headers['Location'] || headers['location'] || '';
+      // [CAMBIO 35] Si Google frena con "no soy un robot" (/sorry/) o el aviso de cookies,
+      // el link de destino real viene adentro (continue=...). Se mira ese.
+      var destino = desenvolverLink(location);
 
-      var coords = extraerCoordsDeTexto(location);
+      var coords = extraerCoordsDeTexto(destino);
       if (coords) return coords;
 
       // Guardamos el nombre del lugar si la redirección lo trae
-      var nombre = extraerNombreLugar(location);
+      var nombre = extraerNombreLugar(destino);
       if (nombre) nombreLugar = nombre;
 
       if (!location) {
@@ -296,6 +334,8 @@ function resolveGoogleMapsCoords(urlOrText) {
         textoPagina = resp.getContentText();
         break;
       }
+      // [CAMBIO 35] Google nos frenó: no sirve seguir (responde 429). Ya tenemos el nombre.
+      if (esFrenoDeGoogle(location)) break;
       currentUrl = location;
     }
   } catch (e) {
@@ -353,7 +393,9 @@ function probarFormatos() {
 // También entiende links del tipo ...?q=Nombre+del+lugar
 function extraerNombreLugar(url) {
   if (!url) return "";
-  var u = String(url);
+  var u = desenvolverLink(String(url)); // [CAMBIO 35]
+  // [CAMBIO 35] En share.google y en la página /sorry/ el "q=" es un código, no el nombre
+  if (/share\.google/i.test(u) || esFrenoDeGoogle(u)) return "";
   var crudo = "";
 
   var mPlace = u.match(/\/maps\/place\/([^\/?]+)/);
@@ -374,6 +416,22 @@ function extraerNombreLugar(url) {
   return limpio.trim();
 }
 
+// [CAMBIO 35] true si el link es una página donde Google frena al Apps Script:
+// "no soy un robot" (google.com/sorry/...) o el aviso de cookies (consent.google.com)
+function esFrenoDeGoogle(url) {
+  return /\/\/(www\.)?google\.[a-z.]+\/sorry\//i.test(url) || /\/\/consent\.google\./i.test(url);
+}
+
+// [CAMBIO 35] Si el link es una página de freno de Google, devuelve el link de destino
+// que viene adentro (continue=...). Si no, devuelve el mismo link.
+function desenvolverLink(url) {
+  var u = String(url || '');
+  if (!esFrenoDeGoogle(u)) return u;
+  var m = u.match(/[?&]continue=([^&]+)/);
+  if (!m) return u;
+  try { return decodeURIComponent(m[1]); } catch (e) { return u; }
+}
+
 // [CAMBIO 3] Pide coordenadas al geocodificador incorporado de Apps Script (gratis, sin clave)
 function geocodificarNombre(nombre) {
   try {
@@ -392,7 +450,7 @@ function geocodificarNombre(nombre) {
 // Prueba de diagnóstico: NO escribe en el Sheet.
 // Cambiá el link por el que quieras probar y ejecutá esta función.
 function probarCoords() {
-  var link = 'https://maps.app.goo.gl/2abK4zvmJ2HXCEAGA';
+  var link = 'https://share.google/NsdOWazg2QUDEghTe'; // [CAMBIO 35] Arashima Kioto
   Logger.log('Coordenadas detectadas: ' + resolveGoogleMapsCoords(link));
 }
 
