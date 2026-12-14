@@ -10,12 +10,13 @@
 ---
 
 ## 0. Sesiones
-El usuario numera las sesiones para no mezclarlas: **Lumen V1, V2…** (chat) e **Iris V1, V2…** (Claude Code). Cada sesión nueva arranca leyendo este archivo.
+El usuario numera las sesiones para no mezclarlas: **Lumen V1, V2…** (chat), **Iris V1, V2…** (Claude Code) y **Vega V1, V2…** (Duet). Cada sesión nueva arranca leyendo este archivo.
 
 | Quién | Qué hace |
 |---|---|
 | **Lumen** | Guía, revisa, propone cambios, redacta mensajes. No toca los repos directamente. |
 | **Iris** | Trabaja en **los dos repos**, siempre en una rama nueva y con Pull Request. **Nunca fusiona**: el usuario revisa y aprueba. |
+| **Vega** (Duet) | Nueva compañera desde el 14/12/2026. _Rol por definir con el usuario._ |
 | **Usuario** | Decide, prueba (PC y celular) y fusiona los PR. |
 
 ## 1. Qué es
@@ -75,11 +76,12 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 35 | Links `share.google`: el `q=` de share.google y de las páginas donde Google frena al script ("no soy un robot" `/sorry/`, cookies) ya no se toma como nombre del lugar; se usa el destino real (`continue=`) y se deja de seguir saltos. IDs: si la pestaña no está en `ID_PREFIX`, usa sus 2 primeras letras (nunca `XX`). `?version=1` muestra la versión del código. `corregirIDsNotas()` pasa los `XX-` de Notas a `NO-` | Code.gs |
 
 ## 5. Estado de cada app
-- **Japon2.0:** al día hasta el cambio 34, más el 33 (Notas). PR #1–#4 fusionados. Cambio 35 (share.google + IDs de Notas): en PR (rama `cambio-35-share-google`), pendiente de cargar en el Apps Script como nueva versión y probar. Último release: `v2.3`.
+- **Japon2.0:** al día hasta el **cambio 35** (PR #1–#5 fusionados; el último el 10/12/2026). Apps Script real con el cambio 35 implementado: `probarCoords` y `corregirIDsNotas` corrieron bien (el usuario lo confirmó el 14/12/2026). Notas funciona (guardar, links, 🔗 Ver fuente). Último release: `v2.3`.
 - **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`. ⏸️ En pausa: no se toca hasta terminar las mejoras en Japon2.0.
 
 ## 6. Pendientes (en orden sugerido)
-- [ ] Cambio 35: copiar `apps-script/Code.gs` al Apps Script, implementar como nueva versión **de la implementación que usa la web**, comprobar con `?version=1`, correr `probarCoords` y `corregirIDsNotas`, y guardar de nuevo "Arashima Kioto".
+- [ ] Confirmar en la web: una nota nueva sale con ID `NO-…` y "Arashima Kioto" (Editar → Guardar sin cambiar nada) aparece en el mapa en Arashiyama.
+- [ ] Definir el rol de **Vega** (Duet) en la tabla de la sección 0.
 - [ ] Reducir el peso de las imágenes (mapa.png, gastosMovil.png y las demás pesadas) a menos de 500 KB. Los de Notas ya están.
 - [ ] Poner GenTravel al día: cerrar #1, fusionar #4, fusionar #5, punto de styles.css, #32, #33 (incluye `ID_PREFIX` en su Apps Script y pestaña Notas en su Sheet), #34 (`japon2_grid_zoom` → `gentravel_grid_zoom`) y #35 (Code.gs).
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
@@ -90,10 +92,12 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 - [ ] Banners de PC en dos mitades para Mapa y Gastos.
 - [ ] GenTravel a futuro: n viajeros.
 - [ ] Laboratorio en la VM (Ubuntu + Tailscale): backups automáticos de los Sheets.
+- [ ] (Opcional) Borrar en Japon2.0 las ramas ya fusionadas: `claude/amazing-bell-tggi8w`, `cambio-32-…`, `cambio-33-…`, `cambio-34-…`, `cambio-35-…`.
 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **14/12/2026 · Iris V2 (cierre):** Japon2.0 queda al día hasta el cambio 35, con todos los PR fusionados (#1–#5) y sin ramas pendientes de revisar. El usuario confirmó que Notas funciona y que `probarCoords` y `corregirIDsNotas` corrieron bien en el Apps Script. Se suma **Vega** (Duet) como compañera; su rol queda por definir. **Para Lumen:** próximo paso sugerido → reducir el peso de las imágenes pesadas (`mapa.png`, `mapaMovil.png`, `gastosMovil.png`, `recom.png`, `shows.png`: entre 6 y 8 MB cada una) y después poner GenTravel al día (lista completa en Pendientes). Recordatorios: ESTADO.md oficial = el de Japon2.0 mientras GenTravel está en pausa; cada cambio de Code.gs se copia entero al Apps Script y se implementa como **nueva versión** de la implementación cuya URL termina igual que la de `config.js` (se comprueba con `?version=1`).
 - **09/12/2026 · Iris V2:** cambio 35 en la rama `cambio-35-share-google` con PR (solo Code.gs). Causa de Arashima (según el registro de `diagnosticarLink`): el link share.google lleva a una búsqueda con `q=Arashiyama`, pero Google frena al Apps Script ("no soy un robot", 429) y el código del `q=` de esa página pisaba el nombre. Causa del `XX-`: lo arma solo Code.gs (`nuevoID`), la web nunca crea IDs; con `'Notas': 'NO'` cargado, sigue saliendo XX- si la web usa otra implementación/proyecto, o si se mira una nota creada antes del cambio (al editar conserva su ID). Se agregó `?version=1` para comprobar qué código usa la web y `corregirIDsNotas()`. Probado con simulación de la cadena real del registro.
 - **09/12/2026 · Lumen V2 (cierre):** Fusionados en Japon2.0 los PR #1 (banner 3:1), #2 (cambio 32, links de referencia), #3 (cambio 34, zoom de la grilla) y #4 (cambio 33, Notas). Sheet: columnas Referencia1/Referencia2 y pestaña Notas creadas. Apps Script con 'Notas': 'NO', pero los IDs de Notas siguen saliendo XX- (no afecta el funcionamiento; Iris revisa el origen). Pendiente: cambio 35 (links share.google), reducir el peso de las demás imágenes, y poner GenTravel al día.
 - **08/12/2026 · Iris V2:** confirmado que los PR #1, #2 y #3 de Japon2.0 están fusionados. Cambio 33 (Notas) en la rama `cambio-33-notas` con PR: pestaña, formulario, editar/borrar por ID, banners achicados de ~6 MB a ~300 KB (1200×400 y 400×1200, 256 colores). Code.gs: solo `'Notas': 'NO'` en `ID_PREFIX` (confirmado por el usuario). Probado en navegador de PC y celular con datos de prueba. Revisado "Arashima Kioto": el link es `share.google`, formato que Code.gs no reconoce (no es el error de tipeo); arreglo propuesto como cambio aparte.
