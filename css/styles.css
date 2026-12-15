@@ -34,7 +34,7 @@ body {
     }
         /* [CAMBIO 17] Itinerario en dos mitades: la primera imagen va a la izquierda, la segunda a la derecha */
     body:has(#calendario.active) { background-image: url('../itinerarioIzq.png'), url('../itinerarioDer.png'); }
-    body:has(#transporte.active) { background-image: url('../mapa.png'), url('../mapa.png'); }
+    body:has(#transporte.active) { background-image: url('../mapaIzq.png'), url('../mapaDer.png'); }
     body:has(#gastos.active) { background-image: url('../gastosIzq.png'), url('../gastosDer.png'); }
     /* [CAMBIO 33] Notas en dos mitades (N mayúscula: GitHub Pages distingue mayúsculas) */
     body:has(#notas.active) { background-image: url('../NotaIzq.png'), url('../NotaDer.png'); }
