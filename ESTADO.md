@@ -74,21 +74,25 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 33 | Pestaña Notas: título, texto y hasta 2 links (🔗 Ver fuente); agregar, editar y borrar por ID (NO-). Banners `Nota.png` (celular), `NotaIzq.png` y `NotaDer.png` (PC), achicados a ~300 KB. Code.gs: prefijo `'Notas': 'NO'` en `ID_PREFIX` | notas (nuevo), index, styles, Code.gs |
 | 34 | Zoom de la grilla en celular (🔍 − / +): Normal, Medio (~4 días) y Semana (7 días). Se recuerda en el navegador (`japon2_grid_zoom`; al pasar a GenTravel reemplazar por `gentravel_` en itinerario.js). El número 33 queda reservado para Notas | index, styles, itinerario |
 | 35 | Links `share.google`: el `q=` de share.google y de las páginas donde Google frena al script ("no soy un robot" `/sorry/`, cookies) ya no se toma como nombre del lugar; se usa el destino real (`continue=`) y se deja de seguir saltos. IDs: si la pestaña no está en `ID_PREFIX`, usa sus 2 primeras letras (nunca `XX`). `?version=1` muestra la versión del código. `corregirIDsNotas()` pasa los `XX-` de Notas a `NO-` | Code.gs |
+| 36 | Banners de PC en dos mitades para **Mapa** (`mapaIzq.png` / `mapaDer.png`) y **Gastos** (`gastosIzq.png` / `gastosDer.png`); banners de celular nuevos `mapaMovil.png` y `gastosMovil.png` (3:1). Hecho por el usuario directo en `main` (15/12/2026) | styles, imágenes |
 
 ## 5. Estado de cada app
-- **Japon2.0:** al día hasta el **cambio 35** (PR #1–#5 fusionados; el último el 10/12/2026). Apps Script real con el cambio 35 implementado: `probarCoords` y `corregirIDsNotas` corrieron bien (el usuario lo confirmó el 14/12/2026). Notas funciona (guardar, links, 🔗 Ver fuente). Último release: `v2.3`.
+- **Japon2.0:** al día hasta el **cambio 36** (PR #1–#5 fusionados; el último el 10/12/2026). Apps Script real con el cambio 35 implementado: `probarCoords` y `corregirIDsNotas` corrieron bien (el usuario lo confirmó el 14/12/2026). Notas funciona (guardar, links, 🔗 Ver fuente). Último release: `v2.3`.
 - **GenTravel:** tiene 25–28 (PR #2, **fusionado** el 24/11/2026). Los cambios 29–31 están en el PR #4, que **sigue abierto** (sin fusionar). PR #3 (CLAUDE.md) fusionado; PR #1 (prueba de conexión) abierto, se puede cerrar. Mismo punto suelto en `css/styles.css`. ⏸️ En pausa: no se toca hasta terminar las mejoras en Japon2.0.
 
 ## 6. Pendientes (en orden sugerido)
 - [ ] Confirmar en la web: una nota nueva sale con ID `NO-…` y "Arashima Kioto" (Editar → Guardar sin cambiar nada) aparece en el mapa en Arashiyama.
-- [ ] Reducir el peso de las imágenes (mapa.png, gastosMovil.png y las demás pesadas) a menos de 500 KB. Los de Notas ya están.
+- [ ] Reducir a menos de 500 KB los banners que se usan (hoy suman ~40 MB): `mapaIzq/Der/Movil.png` y `gastosIzq/Der/Movil.png` (5,5–7,8 MB cada uno, en 1152×3456 y 3456×1152), `itinerarioMovil.png` (1,5 MB) e `itinerarioIzq/Der.png` (~0,6 MB). Medidas sugeridas: 400×1200 (mitades) y 1200×400 (celular), como se hizo con Notas. Los de Notas ya están.
 - [ ] Poner GenTravel al día: cerrar #1, fusionar #4, fusionar #5, punto de styles.css, #32, #33 (incluye `ID_PREFIX` en su Apps Script y pestaña Notas en su Sheet), #34 (`japon2_grid_zoom` → `gentravel_grid_zoom`) y #35 (Code.gs).
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
 - [ ] Gastos: guardar `p1`/`p2` en `PagadoPor` en vez del nombre (robustez ante cambios de nombre).
 - [ ] Vista "Día" para el celular; aviso de "noche sin hotel"; cabecera con los dos hoteles el día de cambio.
 - [ ] Revisar carga lenta en el celular (ver novedades del 04/12/2026).
-- [ ] Limpiar imágenes repetidas `*.png.png` (no se usan) en los dos repos.
-- [ ] Banners de PC en dos mitades para Mapa y Gastos.
+- [ ] Borrar imágenes que ya no usa ningún archivo (revisado el 15/12/2026, suman ~57 MB). Esperan el OK del usuario:
+  - Copias `*.png.png`: `gastos`, `itinerario`, `itinerarioMovil` y `mapa` son idénticas a su `.png`; `gastosMovil.png.png` y `mapaMovil.png.png` son versiones viejas de los banners de celular.
+  - Reemplazadas por las mitades del cambio 36: `gastos.png`, `mapa.png`, `itinerario.png`.
+  - Sin uso: `recom.png`, `recomMovil.png`, `shows.png`, `showsMovil.png` (quizá sirvan para banners futuros: preguntar antes).
+  - En GenTravel: revisar lo mismo cuando se lo ponga al día.
 - [ ] GenTravel a futuro: n viajeros.
 - [ ] Laboratorio en la VM (Ubuntu + Tailscale): backups automáticos de los Sheets.
 - [ ] (Opcional) Borrar en Japon2.0 las ramas ya fusionadas: `claude/amazing-bell-tggi8w`, `cambio-32-…`, `cambio-33-…`, `cambio-34-…`, `cambio-35-…`.
@@ -96,6 +100,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **15/12/2026 · Iris V2:** anotado el cambio 36 (el usuario subió directo a `main` los banners en dos mitades de Mapa y Gastos y los nuevos de celular). Revisión de imágenes: los banners en uso pesan ~40 MB (casi todos de 5,5 a 7,8 MB) y hay ~57 MB de imágenes que ningún archivo usa (`*.png.png`, banners viejos, recom y shows). Ambas tareas quedan en Pendientes; no se borró nada.
 - **14/12/2026 · Iris V2 (cierre):** Japon2.0 queda al día hasta el cambio 35, con todos los PR fusionados (#1–#5) y sin ramas pendientes de revisar. El usuario confirmó que Notas funciona y que `probarCoords` y `corregirIDsNotas` corrieron bien en el Apps Script. Se suma **Vega** (Duet): asistente personal y coordinadora (mails, agenda, seguimiento de proyectos y pedidos entre el usuario, Lumen e Iris); no programa. **Para Lumen:** próximo paso sugerido → reducir el peso de las imágenes pesadas (`mapa.png`, `mapaMovil.png`, `gastosMovil.png`, `recom.png`, `shows.png`: entre 6,6 y 8,5 MB cada una) y después poner GenTravel al día (lista completa en Pendientes). Recordatorios: ESTADO.md oficial = el de Japon2.0 mientras GenTravel está en pausa; cada cambio de Code.gs se copia entero al Apps Script y se implementa como **nueva versión** de la implementación cuya URL termina igual que la de `config.js` (se comprueba con `?version=1`).
 - **09/12/2026 · Iris V2:** cambio 35 en la rama `cambio-35-share-google` con PR (solo Code.gs). Causa de Arashima (según el registro de `diagnosticarLink`): el link share.google lleva a una búsqueda con `q=Arashiyama`, pero Google frena al Apps Script ("no soy un robot", 429) y el código del `q=` de esa página pisaba el nombre. Causa del `XX-`: lo arma solo Code.gs (`nuevoID`), la web nunca crea IDs; con `'Notas': 'NO'` cargado, sigue saliendo XX- si la web usa otra implementación/proyecto, o si se mira una nota creada antes del cambio (al editar conserva su ID). Se agregó `?version=1` para comprobar qué código usa la web y `corregirIDsNotas()`. Probado con simulación de la cadena real del registro.
 - **09/12/2026 · Lumen V2 (cierre):** Fusionados en Japon2.0 los PR #1 (banner 3:1), #2 (cambio 32, links de referencia), #3 (cambio 34, zoom de la grilla) y #4 (cambio 33, Notas). Sheet: columnas Referencia1/Referencia2 y pestaña Notas creadas. Apps Script con 'Notas': 'NO', pero los IDs de Notas siguen saliendo XX- (no afecta el funcionamiento; Iris revisa el origen). Pendiente: cambio 35 (links share.google), reducir el peso de las demás imágenes, y poner GenTravel al día.
