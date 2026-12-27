@@ -76,7 +76,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 | 34 | Zoom de la grilla en celular (🔍 − / +): Normal, Medio (~4 días) y Semana (7 días). Se recuerda en el navegador (`japon2_grid_zoom`; al pasar a GenTravel reemplazar por `gentravel_` en itinerario.js). El número 33 queda reservado para Notas | index, styles, itinerario |
 | 35 | Links `share.google`: el `q=` de share.google y de las páginas donde Google frena al script ("no soy un robot" `/sorry/`, cookies) ya no se toma como nombre del lugar; se usa el destino real (`continue=`) y se deja de seguir saltos. IDs: si la pestaña no está en `ID_PREFIX`, usa sus 2 primeras letras (nunca `XX`). `?version=1` muestra la versión del código. `corregirIDsNotas()` pasa los `XX-` de Notas a `NO-` | Code.gs |
 | 36 | Banners de PC en dos mitades para **Mapa** (`mapaIzq.png` / `mapaDer.png`) y **Gastos** (`gastosIzq.png` / `gastosDer.png`); banners de celular nuevos `mapaMovil.png` y `gastosMovil.png` (3:1). Hecho por el usuario directo en `main` (15/12/2026) | styles, imágenes |
-| 38 | (GenTravel) `?v=38` en el css y los 10 js de `index.html`, para que el navegador no mezcle archivos viejos en caché con nuevos (pasó con Notas: `notas.js` nuevo con `utils.js` e `itinerario.js` viejos) | index |
+| 38 | (GenTravel y Japon2.0) `?v=38` en el css y los 10 js de `index.html`, para que el navegador no mezcle archivos viejos en caché con nuevos (pasó con Notas: `notas.js` nuevo con `utils.js` e `itinerario.js` viejos) | index |
 
 ## 5. Estado de cada app
 - **Japon2.0:** al día hasta el **cambio 36** (PR #1–#5 fusionados; el último el 10/12/2026). Apps Script real con el cambio 35 implementado: `probarCoords` y `corregirIDsNotas` corrieron bien (el usuario lo confirmó el 14/12/2026). Notas funciona (guardar, links, 🔗 Ver fuente). Último release: `v2.3`.
@@ -85,9 +85,8 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 6. Pendientes (en orden sugerido)
 - [ ] Confirmar en la web: una nota nueva sale con ID `NO-…` y "Arashima Kioto" (Editar → Guardar sin cambiar nada) aparece en el mapa en Arashiyama.
 - [ ] Reducir (lo hace el usuario) a menos de 500 KB los banners que se usan (hoy suman ~40 MB): `mapaIzq/Der/Movil.png` y `gastosIzq/Der/Movil.png` (5,5–7,8 MB cada uno, en 1152×3456 y 3456×1152), e `itinerarioIzq/Der.png` (~0,6 MB). `itinerarioMovil.png` ya está (~285 KB, 16/12/2026). Medidas sugeridas: 400×1200 (mitades) y 1200×400 (celular), como se hizo con Notas. Los de Notas ya están.
-- [ ] GenTravel: probar y fusionar el cambio 38 (PR #8). Después: Notas → Guardar tiene que funcionar en PC y celular.
-- [ ] Pasar el cambio 38 (`?v=` en `index.html`) a Japon2.0.
-- [ ] GenTravel, cambio 37: reemplazar textos propios de Japón por genéricos (propuesta de Iris del 27/12/2026, se ve después de que Notas funcione). Lo del yen va con la moneda local.
+- [ ] Japon2.0: probar y fusionar el cambio 38 (PR #10).
+- [ ] GenTravel, cambio 37: reemplazar textos propios de Japón por genéricos (propuesta de Iris del 27/12/2026; el usuario aprobó: sacar el botón 🚄 Shinkansen, los temas 🎨 quedan igual). Lo del yen va con la moneda local.
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
 - [ ] Gastos: guardar `p1`/`p2` en `PagadoPor` en vez del nombre (robustez ante cambios de nombre).
 - [ ] Vista "Día" para el celular; aviso de "noche sin hotel"; cabecera con los dos hoteles el día de cambio.
@@ -104,6 +103,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 ## 7. Últimas novedades
 _(Agregar arriba lo más nuevo: fecha · quién y versión · qué pasó)_
 
+- **27/12/2026 · Iris V2 (cierre):** Notas funciona en GenTravel (ID `NO-`, costados en PC). PR #8 de GenTravel y #9 de Japon2.0 fusionados. Cambio 38 pasado a Japon2.0 (PR #10). El cambio 37 sigue en una sesión nueva de Iris, porque esta se quedó sin espacio.
 - **27/12/2026 · Iris V2 (tarde):** tras fusionar el PR #7 de GenTravel, "Guardar Nota" no hacía nada: la consola mostraba `readRefInputs` y `changeGridZoom` sin definir. El código de `main` estaba bien y Pages publicó sin errores; el navegador/servidor entregó `utils.js` e `itinerario.js` viejos junto con `notas.js` nuevo. Arreglo: cambio 38 (`?v=` en `index.html`), en el PR #8 de GenTravel. Confirmado que los cambios 32–34 no tocaron `config.js` ni `app.js`. Con la consola abierta la ventana quedaba en ~800 px: ahí no se ven los costados (solo desde 1024 px) y el banner de arriba mide 220 px de alto. `Nota.png` de GenTravel pesa 5,6 MB. Se resolvió el conflicto del PR #9 de Japon2.0 (ESTADO.md armado sobre el del #8).
 - **27/12/2026 · Iris V2:** puesta al día de la web de GenTravel en el PR #7 de GenTravel. Se trajeron de Japon2.0 el punto suelto de styles.css y los cambios 32, 33 y 34, uno por commit; el 36 ya estaba. Se conservaron lo propio de GenTravel y la clave del zoom quedó `gentravel_grid_zoom`. Probado en navegador de PC y celular con datos de prueba. Revisados los textos propios de Japón: propuesta del cambio 37, que espera el OK.
 - **27/12/2026 · Iris V2:** arranca la puesta al día de GenTravel. El usuario preparó su Sheet (referencias + pestaña Notas) y pegó en su Apps Script el Code.gs del cambio 35 (`?version=1` OK). Iris actualizó la copia `apps-script/Code.gs` de GenTravel (PR #6 de GenTravel, idéntica a la de Japon2.0; no se perdió nada propio). Anotado en Pendientes: moneda local en Gastos de GenTravel (`MonedaLocal`), para después de la puesta al día. El usuario achicó `itinerarioMovil.png` el 16/12.
