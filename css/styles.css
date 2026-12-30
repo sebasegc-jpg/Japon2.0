@@ -27,9 +27,11 @@ body {
 
 @media (min-width: 1024px) {
     body {
-        background-size: 365px 100vh, 365px 100vh;
+        /* [CAMBIO 43] Los banners empiezan debajo del encabezado y ocupan el alto que queda visible.
+           El ancho es automático, así no se deforman. --header-h la mide app.js. */
+        background-size: auto calc(100vh - var(--header-h, 84px));
         background-repeat: no-repeat, no-repeat;
-        background-position: left top, right top;
+        background-position: left top var(--header-h, 84px), right top var(--header-h, 84px);
         background-attachment: fixed, fixed;
     }
         /* [CAMBIO 17] Itinerario en dos mitades: la primera imagen va a la izquierda, la segunda a la derecha */
