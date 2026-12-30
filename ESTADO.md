@@ -92,7 +92,7 @@ Dos apps web iguales (HTML + CSS + JS, GitHub Pages desde `main` / raíz), cada 
 - [ ] Confirmar en la web: "Arashima Kioto" (Editar → Guardar sin cambiar nada) aparece en el mapa en Arashiyama.
 - [ ] Japon2.0: agregar `CLAUDE.md` con la sección de Iris (GenTravel ya la tiene).
 - [ ] Japon2.0: probar (PC y celular) y fusionar el cambio 41 (PR #16 de Japon2.0). Después, decidir si pasa a GenTravel.
-- [ ] Japon2.0, **cambio B** (después del 41): tarjeta de viajero en Gastos. Usa `viajero1.png` y `viajero2.png` y la clave `Insignias` de Config (`Galapagos,Japon`), que el usuario ya cargó. ⚠️ Al 30/12/2026 las dos imágenes no están en `main` de ninguno de los dos repos: volver a subirlas a Japon2.0 (y achicarlas si pasan los 500 KB).
+- [ ] Japon2.0, **cambio B** (después del 41): tarjeta de viajero en Gastos. Usa `viajero1.png` y `viajero2.png` y la clave `Insignias` de Config (`Galapagos,Japon`), que el usuario ya cargó. Las dos imágenes ya están en `main` de Japon2.0 (pesan 0,2 y 0,1 MB): achicarlas a menos de 500 KB al hacer el cambio.
 - [ ] A futuro: poder elegir entre varios estilos de personaje para la tarjeta de viajero.
 - [ ] GenTravel: los banners de celular de Mapa y Gastos ya tienen dibujos nuevos (cambio 40). Lo del yen va con la moneda local.
 - [ ] 🔒 Contraseña para proteger los datos (propiedad privada en cada Apps Script + verificación en doGet/doPost; la web pide la clave y la recuerda). Hoy la URL del Apps Script es visible en `config.js` (repo público).
