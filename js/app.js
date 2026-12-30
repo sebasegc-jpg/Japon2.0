@@ -37,6 +37,17 @@ async function chooseTheme(name) {
     applyTheme(t);
 })();
 
+// [CAMBIO 43] Mide el encabezado para que los banners de PC empiecen justo debajo.
+// Se vuelve a medir solo si cambia de alto (otra letra, otro tema, fila de temas abierta).
+(function () {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const measure = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(header, { box: 'border-box' });
+    else window.addEventListener('resize', measure);
+})();
+
 function switchTab(tabId, evt) {
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
