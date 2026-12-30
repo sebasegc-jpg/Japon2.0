@@ -42,7 +42,7 @@ async function chooseTheme(name) {
 (function () {
     const header = document.querySelector('header');
     if (!header) return;
-    const measure = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    const measure = () => document.documentElement.style.setProperty('--header-h', Math.floor(header.getBoundingClientRect().height) + 'px');
     measure();
     if (window.ResizeObserver) new ResizeObserver(measure).observe(header, { box: 'border-box' });
     else window.addEventListener('resize', measure);
