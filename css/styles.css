@@ -327,3 +327,134 @@ html[data-theme="pixel"] .event-block {
     border-right: 2px solid var(--ink);
     border-bottom: 2px solid var(--ink);
 }
+
+/* ===== [CAMBIO 41] FORMULARIOS ESTILO MENÚ DE RPG RETRO (solo tema Pixel RPG) =====
+   Ventanas: Añadir/Editar actividad (#addModal), Recomendación (#recomModal) y Nota (#notaModal).
+   Todo empieza con html[data-theme="pixel"]: los otros temas no cambian. */
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) {
+    --rpg-solapa: #a9d8f0;   /* celeste */
+    --rpg-verde: #a9d18e;
+    --rpg-amarillo: #ffe08a;
+    /* Cursor ▶ dibujado con cuadraditos (así no depende de la letra ni sale como emoji) */
+    --rpg-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23c2502e' d='M0 0h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1z'/%3E%3C/svg%3E");
+}
+html[data-theme="pixel"] #recomModal { --rpg-solapa: #b9dda0; } /* verde */
+html[data-theme="pixel"] #notaModal { --rpg-solapa: #ffe08a; }  /* amarillo */
+
+/* Panel con borde doble. La que se desliza es la parte de los campos: la solapa y la ✕ quedan siempre a la vista */
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-content {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    max-height: 86vh;
+    max-height: 86dvh;
+    padding: 0 10px 12px;
+    background: #fffdf4;
+    border: 4px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 4px var(--rpg-verde), inset 0 0 0 6px var(--ink), 4px 4px 0 var(--ink);
+}
+
+/* Título en una solapa de color, montada sobre el borde de arriba */
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-header {
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: -20px 6px 0.5rem;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-header h3 {
+    background: var(--rpg-solapa);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -3px 0 rgba(63,63,82,0.15);
+    padding: 0.4rem 0.8rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .close-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #f6b48a;
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -3px 0 rgba(63,63,82,0.15);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Campos */
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) form {
+    overflow-y: auto;
+    min-height: 0;
+    padding: 0.4rem 0.6rem 0.4rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rpg-verde) transparent;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group { min-width: 0; margin-bottom: 0.85rem; }
+/* Campos de a dos: si un texto ocupa dos renglones, las cajas quedan igual a la misma altura */
+html[data-theme="pixel"] #addEventForm > div[style*="flex"]:not(#transport-location-group) { align-items: flex-end; }
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group label {
+    font-family: 'Pixelify Sans', 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea) {
+    min-width: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem; /* a la izquierda queda el lugar del cursor ▶ */
+    color: var(--ink);
+    background-color: #ffffff;
+    background-repeat: no-repeat;
+    background-size: 10px 18px;
+    background-position: 7px 0.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group select { padding-left: 1.25rem; }
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea):focus {
+    outline: 3px solid #a9d8f0;
+    outline-offset: 0;
+    background-color: #fff6d6;
+    background-image: var(--rpg-cursor);
+    animation: rpg-cursor 0.8s steps(1) infinite;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select):disabled { background-color: #ece8d8; }
+@keyframes rpg-cursor { 50% { background-position-x: 4px; } }
+
+/* Botón de guardar como opción de menú: el ▶ aparece al pasar el mouse, tocarlo o llegar con Tab */
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .btn-add-event {
+    min-height: 46px;
+    background: var(--rpg-amarillo) var(--rpg-cursor) no-repeat -20px center / 10px 18px;
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.7), inset 0 -4px 0 rgba(63,63,82,0.18);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .btn-add-event:is(:hover, :focus-visible, :active) {
+    background-color: #ffd15c;
+    background-position-x: 16px;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) :is(.btn-add-event, .close-btn):focus-visible {
+    outline: 3px solid #3a7bd5;
+    outline-offset: 0;
+}
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) :is(.btn-add-event, .close-btn):active {
+    box-shadow: inset 0 4px 0 rgba(63,63,82,0.25);
+}
+
+@media (max-width: 768px) {
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-content { width: 94%; }
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) form { padding-left: 0.35rem; padding-right: 0.35rem; }
+    /* 16px: se lee bien y el iPhone no hace zoom solo al tocar un campo */
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea):focus { animation: none; }
+}
