@@ -26,20 +26,28 @@ body {
 }
 
 @media (min-width: 1024px) {
-    body {
-        /* [CAMBIO 43] Los banners empiezan debajo del encabezado y ocupan el alto que queda visible.
-           El ancho es automático, así no se deforman. --header-h la mide app.js. */
-        background-size: auto calc(100vh - var(--header-h, 84px));
-        background-repeat: no-repeat, no-repeat;
-        background-position: left top var(--header-h, 84px), right top var(--header-h, 84px);
-        background-attachment: fixed, fixed;
+    /* [CAMBIO 44] Banners laterales: cada uno ocupa justo el espacio entre el borde de la pantalla y el contenido,
+       debajo del encabezado (--header-h la mide app.js, cambio 43). "cover" llena el espacio sin deformar:
+       lo que sobra del dibujo se recorta. 609px = mitad del contenido (1250px de main menos 1rem de cada lado). */
+    body::before, body::after {
+        content: ''; position: fixed; z-index: -1; pointer-events: none;
+        top: var(--header-h, 84px); bottom: 0;
+        width: max(1rem, calc(50% - 609px));
+        background-size: cover; background-repeat: no-repeat;
     }
-        /* [CAMBIO 17] Itinerario en dos mitades: la primera imagen va a la izquierda, la segunda a la derecha */
-    body:has(#calendario.active) { background-image: url('../itinerarioIzq.png'), url('../itinerarioDer.png'); }
-    body:has(#transporte.active) { background-image: url('../mapaIzq.png'), url('../mapaDer.png'); }
-    body:has(#gastos.active) { background-image: url('../gastosIzq.png'), url('../gastosDer.png'); }
-    /* [CAMBIO 33] Notas en dos mitades (N mayúscula: GitHub Pages distingue mayúsculas) */
-    body:has(#notas.active) { background-image: url('../NotaIzq.png'), url('../NotaDer.png'); }
+    body::before { left: 0; }
+    body::after { right: 0; }
+    /* [CAMBIO 17] Dos mitades por pestaña: ::before = izquierda, ::after = derecha.
+       Los % dicen qué parte del dibujo se mantiene a la vista al recortar (horizontal y vertical).
+       Notas va con N mayúscula: GitHub Pages distingue mayúsculas. */
+    body:has(#calendario.active)::before { background-image: url('../itinerarioIzq.png'); background-position: 65% 5%; }
+    body:has(#calendario.active)::after { background-image: url('../itinerarioDer.png'); background-position: 38% 5%; }
+    body:has(#transporte.active)::before { background-image: url('../mapaIzq.png'); background-position: 35% 60%; }
+    body:has(#transporte.active)::after { background-image: url('../mapaDer.png'); background-position: 38% 75%; }
+    body:has(#gastos.active)::before { background-image: url('../gastosIzq.png'); background-position: 35% 60%; }
+    body:has(#gastos.active)::after { background-image: url('../gastosDer.png'); background-position: 35% 60%; }
+    body:has(#notas.active)::before { background-image: url('../NotaIzq.png'); background-position: 60% 40%; }
+    body:has(#notas.active)::after { background-image: url('../NotaDer.png'); background-position: 75% 45%; }
 
     .tab-banner { display: none !important; }
     main { max-width: 1250px !important; padding: 0 1rem !important; }
