@@ -329,9 +329,10 @@ html[data-theme="pixel"] .event-block {
 }
 
 /* ===== [CAMBIO 41] FORMULARIOS ESTILO MENÚ DE RPG RETRO (solo tema Pixel RPG) =====
-   Ventanas: Añadir/Editar actividad (#addModal), Recomendación (#recomModal) y Nota (#notaModal).
+   Ventanas: Añadir/Editar actividad (#addModal), Recomendación (#recomModal), Nota (#notaModal)
+   y, desde el cambio 42, Tarjeta de viajero (#tarjetaModal).
    Todo empieza con html[data-theme="pixel"]: los otros temas no cambian. */
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) {
     --rpg-solapa: #a9d8f0;   /* celeste */
     --rpg-verde: #a9d18e;
     --rpg-amarillo: #ffe08a;
@@ -342,7 +343,7 @@ html[data-theme="pixel"] #recomModal { --rpg-solapa: #b9dda0; } /* verde */
 html[data-theme="pixel"] #notaModal { --rpg-solapa: #ffe08a; }  /* amarillo */
 
 /* Panel con borde doble. La que se desliza es la parte de los campos: la solapa y la ✕ quedan siempre a la vista */
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-content {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .modal-content {
     display: flex;
     flex-direction: column;
     overflow: visible;
@@ -356,13 +357,13 @@ html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-content 
 }
 
 /* Título en una solapa de color, montada sobre el borde de arriba */
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-header {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .modal-header {
     flex-shrink: 0;
     align-items: flex-start;
     gap: 0.6rem;
     margin: -20px 6px 0.5rem;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-header h3 {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .modal-header h3 {
     background: var(--rpg-solapa);
     color: var(--ink);
     border: 3px solid var(--ink);
@@ -373,7 +374,7 @@ html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-header h
     font-weight: 600;
     line-height: 1.2;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .close-btn {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .close-btn {
     flex-shrink: 0;
     width: 40px;
     height: 40px;
@@ -387,24 +388,24 @@ html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .close-btn {
 }
 
 /* Campos */
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) form {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) form {
     overflow-y: auto;
     min-height: 0;
     padding: 0.4rem 0.6rem 0.4rem;
     scrollbar-width: thin;
     scrollbar-color: var(--rpg-verde) transparent;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group { min-width: 0; margin-bottom: 0.85rem; }
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group { min-width: 0; margin-bottom: 0.85rem; }
 /* Campos de a dos: si un texto ocupa dos renglones, las cajas quedan igual a la misma altura */
 html[data-theme="pixel"] #addEventForm > div[style*="flex"]:not(#transport-location-group) { align-items: flex-end; }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group label {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group label {
     font-family: 'Pixelify Sans', 'Inter', sans-serif;
     font-size: 0.95rem;
     font-weight: 400;
     line-height: 1.2;
     color: var(--ink);
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea) {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group :is(input, select, textarea) {
     min-width: 0;
     padding: 0.5rem 0.5rem 0.5rem 1.5rem; /* a la izquierda queda el lugar del cursor ▶ */
     color: var(--ink);
@@ -415,19 +416,19 @@ html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is
     border: 2px solid var(--ink);
     border-radius: 6px;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group select { padding-left: 1.25rem; }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea):focus {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group select { padding-left: 1.25rem; }
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group :is(input, select, textarea):focus {
     outline: 3px solid #a9d8f0;
     outline-offset: 0;
     background-color: #fff6d6;
     background-image: var(--rpg-cursor);
     animation: rpg-cursor 0.8s steps(1) infinite;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select):disabled { background-color: #ece8d8; }
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group :is(input, select):disabled { background-color: #ece8d8; }
 @keyframes rpg-cursor { 50% { background-position-x: 4px; } }
 
 /* Botón de guardar como opción de menú: el ▶ aparece al pasar el mouse, tocarlo o llegar con Tab */
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .btn-add-event {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .btn-add-event {
     min-height: 46px;
     background: var(--rpg-amarillo) var(--rpg-cursor) no-repeat -20px center / 10px 18px;
     color: var(--ink);
@@ -437,24 +438,86 @@ html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .btn-add-event 
     font-size: 1.1rem;
     font-weight: 600;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .btn-add-event:is(:hover, :focus-visible, :active) {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .btn-add-event:is(:hover, :focus-visible, :active) {
     background-color: #ffd15c;
     background-position-x: 16px;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) :is(.btn-add-event, .close-btn):focus-visible {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) :is(.btn-add-event, .close-btn):focus-visible {
     outline: 3px solid #3a7bd5;
     outline-offset: 0;
 }
-html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) :is(.btn-add-event, .close-btn):active {
+html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) :is(.btn-add-event, .close-btn):active {
     box-shadow: inset 0 4px 0 rgba(63,63,82,0.25);
 }
 
 @media (max-width: 768px) {
-    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .modal-content { width: 94%; }
-    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) form { padding-left: 0.35rem; padding-right: 0.35rem; }
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .modal-content { width: 94%; }
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) form { padding-left: 0.35rem; padding-right: 0.35rem; }
     /* 16px: se lee bien y el iPhone no hace zoom solo al tocar un campo */
-    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea) { font-size: 16px; }
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group :is(input, select, textarea) { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal) .form-group :is(input, select, textarea):focus { animation: none; }
+    html[data-theme="pixel"] :is(#addModal, #recomModal, #notaModal, #tarjetaModal) .form-group :is(input, select, textarea):focus { animation: none; }
 }
+
+/* ===== [CAMBIO 42] TARJETA DE VIAJERO (Gastos) ===== */
+/* Versión simple: vale para todos los temas */
+.total-con-tarjeta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.btn-tarjeta {
+    background: var(--card-bg); color: var(--primary);
+    border: 1.5px solid var(--primary); border-radius: 6px;
+    padding: 0.45rem 0.7rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.btn-tarjeta:hover { background: var(--primary); color: #ffffff; }
+
+.tarjeta-info { display: flex; gap: 1rem; align-items: stretch; }
+.tarjeta-personaje {
+    flex: 0 0 38%; display: flex; align-items: flex-end; justify-content: center;
+    background: var(--bg-color); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.4rem 0.5rem;
+}
+.tarjeta-personaje img { display: block; width: 100%; height: 270px; object-fit: contain; object-position: center bottom; }
+.tarjeta-datos { flex: 1; min-width: 0; }
+#tarjeta-nombre { font-size: 1.3rem; line-height: 1.2; color: var(--primary); overflow-wrap: anywhere; margin-bottom: 0.4rem; }
+.tarjeta-datos dl > div { padding: 0.45rem 0; border-top: 1px solid var(--border); }
+.tarjeta-datos dt { font-size: 0.8rem; color: var(--text-muted); }
+.tarjeta-datos dd { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); overflow-wrap: anywhere; }
+.tarjeta-datos small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--text-muted); }
+.tarjeta-datos .a-favor { color: #166534; }
+.tarjeta-datos .en-contra { color: #b91c1c; }
+
+.tarjeta-subtitulo { margin: 0.9rem 0 0.4rem; font-size: 0.95rem; }
+#tarjeta-insignias { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.insignia { position: relative; aspect-ratio: 1; }
+.insignia img { display: block; width: 100%; height: 100%; }
+/* Lugar vacío: la misma medalla en gris (filtro) y el centro liso, para que no se vea el dibujo */
+.insignia.vacia { filter: grayscale(1) brightness(1.35) contrast(0.7); opacity: 0.65; }
+.insignia.vacia::after { content: ''; position: absolute; inset: 13%; border-radius: 50%; background: #8d8d8d; box-shadow: inset 0 2px 3px rgba(0,0,0,0.35); }
+
+@media (max-width: 768px) {
+    .tarjeta-info { gap: 0.7rem; }
+    .tarjeta-personaje { flex-basis: 36%; }
+    .tarjeta-personaje img { height: 215px; }
+    .btn-tarjeta { min-height: 40px; }
+}
+
+/* Versión Pixel RPG: usa el panel, la solapa y la ✕ del cambio 41 */
+html[data-theme="pixel"] #tarjetaModal { --rpg-solapa: #f7c6a3; } /* durazno */
+html[data-theme="pixel"] .tarjeta-body { overflow-y: auto; min-height: 0; padding: 0.4rem 0.4rem 0.2rem; }
+html[data-theme="pixel"] .btn-tarjeta {
+    font-family: 'Pixelify Sans', 'Inter', sans-serif; font-size: 0.95rem;
+    background: #ffe08a; color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 6px; box-shadow: 2px 2px 0 var(--ink);
+}
+html[data-theme="pixel"] .btn-tarjeta:hover { background: #ffd15c; }
+/* Escenario del personaje: cielo celeste en franjas y piso verde */
+html[data-theme="pixel"] .tarjeta-personaje {
+    border: 3px solid var(--ink);
+    background: linear-gradient(#cdeaf7 0 35%, #dff2f5 35% 60%, #eef7e4 60% 86%, var(--ink) 86% calc(86% + 2px), #a9d18e calc(86% + 2px) 94%, #93c077 94%);
+}
+html[data-theme="pixel"] #tarjeta-nombre { font-size: 1.5rem; font-weight: 600; color: var(--ink); }
+html[data-theme="pixel"] .tarjeta-datos dl > div { border-top: 2px dashed #cfc79f; }
+html[data-theme="pixel"] .tarjeta-datos dt { font-family: 'Pixelify Sans', 'Inter', sans-serif; font-size: 0.95rem; color: #5b5b70; }
+html[data-theme="pixel"] .tarjeta-datos dd { color: var(--ink); }
+html[data-theme="pixel"] .tarjeta-datos .a-favor { color: #2f6b1f; }
+html[data-theme="pixel"] .tarjeta-datos .en-contra { color: #b3341f; }
+html[data-theme="pixel"] #tarjeta-insignias { background: #f6ecc9; border: 3px solid var(--ink); border-radius: 8px; padding: 6px; }

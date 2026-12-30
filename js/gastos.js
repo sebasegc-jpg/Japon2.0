@@ -231,6 +231,7 @@ async function loadExpensesFromSheet() {
         const expenses = await res.json();
         rawExpenses = Array.isArray(expenses) ? expenses : [];
         renderExpenses();
+        renderTravelerCard(); // [CAMBIO 42] si la tarjeta está abierta, se actualiza
     } catch (e) {
         console.error("Error al cargar gastos:", e);
     }
